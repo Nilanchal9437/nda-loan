@@ -1,0 +1,77 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.closed]="isSidebarClosed">
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="Logoipsum" (click)="navigateTo('')"/>
+    </div>
+    <nav>
+      <ul>
+        <li *ngIf="userAccess"><a (click)="navigateTo('new-loan')">New Member</a></li>
+        <li *ngIf="userAccess"><a (click)="navigateTo('loan-process')">Loan Process</a></li>
+        <!-- <li *ngIf="userAccess"><a (click)="navigateTo('other-schemes')">TD/SC/SUR</a></li> -->
+        <li><a (click)="navigateTo('view-loan-details')">View Loan Details</a></li>
+        <li *ngIf="userAccess"><a (click)="navigateTo('repayments')">Repayment</a></li>
+        <li *ngIf="userAccess" (click)="toggleSubmenu('recovery', $event)" class="has-submenu">
+          <a href="javascript:void(0)">Recovery List</a>
+          <ul *ngIf="isRecoverySubmenuOpen">
+            <li><a (click)="navigateTo('month-recovery-list')">Monthly</a></li>
+            <li><a (click)="navigateTo('dept-recovery-list')">Dept</a></li>
+          </ul>
+        </li>
+        <li><a (click)="navigateTo('emi-receipt')">Receipt</a></li>
+        <li><a (click)="navigateTo('personal-info')">Personal Info</a></li>
+        <li *ngIf="canAccessDepartment">
+          <a (click)="navigateTo('department')">Department</a>
+        </li>
+        <li *ngIf="canAccessAdminList">
+          <a (click)="navigateTo('admin-list')">Admin List</a>
+        </li>
+        <li *ngIf="canAccessAdminList">
+          <a (click)="navigateTo('user-list')">User List</a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="main-content-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <button (click)="toggleSidebar()" class="toggle-button">
+        <!-- {{ isSidebarClosed ? 'Open Menu' : 'Close Menu' }} -->
+        <i [ngClass]="isSidebarClosed ? 'fas fa-bars' : 'fas fa-times'"></i>
+      </button>
+
+      <!-- User Info and Dropdown -->
+      <div class="user-info">
+        <!-- <i class="notification-icon">🔔</i> -->
+
+        <!-- Profile Icon and Dropdown Menu -->
+        <div class="user-profile" (click)="toggleProfileMenu($event)">
+          <span>Jenny Wilson</span>
+          <div class="profile-icon">
+            <img src="assets/images/prin.png" alt="User Avatar" />
+          </div>
+
+          <!-- Dropdown Menu -->
+          <div class="profile-menu" *ngIf="isProfileMenuOpen">
+            <ul>
+              <li (click)="viewProfile()">Profile</li>
+              <!-- <li (click)="viewPersonalDetails()">Personal Details</li> -->
+              <li (click)="logout()">Logout</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>Copyright © 2024 N.A.D SERVICE CO- All Rights Reserved.</p>
+</footer>

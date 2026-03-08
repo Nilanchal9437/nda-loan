@@ -1,0 +1,278 @@
+.heading h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.heading h2::after {
+  content: '';
+  width: 100px;
+  height: 3px;
+  background-color: #007bff;
+  display: block;
+  margin: 0.5rem auto;
+}
+
+.search-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  width: 20%;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 25px 0 0 25px !important;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.search-box:focus {
+  border-color: #4caf50;
+}
+
+.search-section button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 0 25px 25px 0;
+  background-color: #4caf50;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-section button:hover {
+  background-color: #45a049;
+}
+
+.error {
+  color: #ff4d4d;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.error-message {
+  color: red;
+  font-weight: bold;
+}
+
+/*
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+  width: 400px;
+}
+
+ button {
+    margin-top: 10px;
+  } 
+
+
+fieldset {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+legend {
+  font-weight: bold;
+  font-size: 1.15em;
+  color: #444;
+  padding: 0 0.5rem;
+  background: #f9f9f9;
+  border-radius: 4px;
+}
+
+.personal-info,
+.kyc-info,
+.employment-info,
+.family-info,
+.contact-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95em;
+  font-weight: 500;
+  color: #555;
+}
+*/
+
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+fieldset {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+legend {
+  font-weight: bold;
+  font-size: 1.2em;
+  color: #007bff;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+p {
+  margin: 0;
+  padding: 4px 0;
+  color: #333;
+  font-size: 0.95em;
+}
+.edit{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.edit-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 15px;
+  margin: 20px auto;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.edit-btn:hover {
+  background-color: #0056b3;
+}
+
+.edit-btn[type="button"] {
+  background-color: #6c757d;
+}
+.edit-btn[type="button"]:hover {
+  background-color: #5a6268;
+}
+
+.modal-btn button{
+  margin: 20px;
+}
+
+/* Information Sections */
+.personal-info,
+.kyc-info,
+.employment-info,
+.family-info,
+.contact-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.modal-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 15px;
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  width: 90%;
+  max-width: 900px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.modal-content h3 {
+  margin-bottom: 20px;
+  font-size: 1.5em;
+  color: #007bff;
+}
+
+.modal-content label {
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.modal-content input, select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 0.95em;
+}
+
+.profile-photo {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.user-profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ccc;
+}
+
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .personal-info,
+  .kyc-info,
+  .employment-info,
+  .family-info,
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+}

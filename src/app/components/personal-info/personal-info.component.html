@@ -1,0 +1,279 @@
+<div class="container">
+
+  <div class="heading">
+    <h2>User Information</h2>
+  </div>
+
+  <div class="loan-search-box">
+    <div class="search-section">
+      <input type="text" [(ngModel)]="searchQuery" placeholder="Enter User ID" (keydown.enter)="searchUser()"
+        class="search-box" />
+      <button (click)="searchUser()">Search</button>
+    </div>
+
+    <!-- Error Message if User Not Found -->
+    <p *ngIf="userNotFound" class="error">User not found. Please check the ID and try again.</p>
+  </div>
+
+  <!-- User Information -->
+  <div *ngIf="userFound">
+
+    <fieldset>
+      <div class="profile-photo">
+        <img 
+            *ngIf="userData.details.photo" 
+             [src]="'http://nda-loan.test/storage/' + userData.details.photo" 
+              alt="Profile Photo"
+              class="user-profile-img"
+          />
+      </div>
+      <legend>Personal Information</legend>
+      <div class="personal-info">
+        <div>
+          <label>
+            Name:
+            <p>{{ userData.name }}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            Date of Birth:
+            <p>{{userData.details.dob}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            Date of Appointment:
+            <p>{{userData.details.date_of_apporment}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            Date of Retirement:
+            <p>{{userData.details.date_of_retairment}}</p>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- KYC Information Section -->
+    <fieldset>
+      <legend>KYC Information</legend>
+      <div class="kyc-info">
+        <div>
+          <label>
+            Aadhaar Card Number:
+            <p>{{userData.details.aadhaar_no}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            PAN Card Number:
+            <p>{{userData.details.pan_no}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            Permanent Address:
+            <p>{{userData.details.address}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            Temporary Address:
+            <p>{{userData.details.temp_address}}</p>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Employment Details Section -->
+    <fieldset>
+      <legend>Employment Details</legend>
+
+      <div class="employment-info">
+        <div>
+          <label>
+            Token Number:
+            <p>{{userData.details.token_number}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            GEN. NO:
+            <p>{{userData.details.gen_no}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            VOUCHER NO:
+            <p>{{userData.details.voucher_no}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            Department:
+            <p>{{userData?.details?.department_name}}</p>
+          </label>
+          <label>
+            Designation:
+            <p>{{userData.details.designation}}</p>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Family Information Section -->
+    <fieldset>
+      <legend>Family Information</legend>
+
+      <div class="family-info">
+        <div>
+          <label>
+            Spouse Details:
+            <p>{{userData.details.spouse_details}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            Nominee Information:
+            <p>{{userData.details.nominee_details}}</p>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Contact Information Section -->
+    <fieldset>
+      <legend>Contact Information</legend>
+
+      <div class="contact-info">
+        <div>
+          <label>
+            Phone Number:
+            <p>{{userData.details.phone}}</p>
+          </label>
+        </div>
+        <div>
+          <label>
+            Email Address:
+            <p>{{userData.email}}</p>
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="edit">
+      <button (click)="openEditModal()" class="edit-btn">Edit</button>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div *ngIf="isEditModalOpen" class="modal">
+    <div class="modal-content">
+      <h3>Edit User Information</h3>
+      <form [formGroup]="editForm" (ngSubmit)="updateUser()">
+
+        <!-- Personal Information Section -->
+        <div class="modal-container">
+          <div>
+            <label for="name">Name:</label>
+            <input type="text" id="name" formControlName="name" />
+          </div>
+          <div>
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" formControlName="dob" />
+          </div>
+          <div>
+            <label for="date_of_apporment"> Date of Appointment:</label>
+            <input type="date" id="date_of_apporment" formControlName="date_of_apporment" />
+          </div>
+          <div>
+            <label for="date_of_retairment">Date of Retirement:</label>
+            <input type="date" id="date_of_retairment" formControlName="date_of_retairment" />
+          </div>
+
+          <!-- KYC Information Section -->
+          <div>
+            <label for="aadhaar_no">Aadhaar Card Number:</label>
+            <input type="text" id="aadhaar_no" formControlName="aadhaar_no" />
+          </div>
+          <div>
+            <label for="pan_no">PAN Card Number:</label>
+            <input type="text" id="pan_no" formControlName="pan_no" />
+          </div>
+          <div>
+            <label for="photo">Photo:</label>
+            <!-- <input type="file" id="photo" formControlName="photo" /> -->
+             <!-- Image Upload Section -->
+            <label for="photo">Profile Photo:</label>
+            <input type="file" id="photo" (change)="onFileSelected($event)" accept="image/*" />
+
+            <!-- Preview Selected Image -->
+            <img *ngIf="selectedImage" [src]="selectedImage" class="preview-image" alt="Selected Photo" />
+          </div>
+          <div>
+            <label for="address">Permanent Address:</label>
+            <input type="text" id="address" formControlName="address" />
+          </div>
+          <div>
+            <label for="temp_address">Temporary Address:</label>
+            <input type="text" id="temp_address" formControlName="temp_address" />
+          </div>
+
+          <!-- Employment Details Section -->
+          <div>
+            <label for="token_number">Token Number:</label>
+            <input type="text" id="token_number" formControlName="token_number" />
+          </div>
+          <div>
+            <label for="gen_no">GEN. NO:</label>
+            <input type="text" id="gen_no" formControlName="gen_no" />
+          </div>
+          <div>
+            <label for="voucher_no">VOUCHER NO:</label>
+            <input type="text" id="voucher_no" formControlName="voucher_no" />
+          </div>
+          <div>
+            <label for="address">Select Department:</label>
+            <select id="deperment_id" formControlName="deperment_id" style="width: 100%;">
+              <option *ngFor="let department of departments" [value]="department.id">
+                {{ department.name }}
+              </option>
+            </select>
+          </div>
+          <div>
+            <label for="designation">Designation:</label>
+            <input type="text" id="designation" formControlName="designation" />
+          </div>
+
+          <!-- Family Information Section -->
+          <div>
+            <label for="spouse_details">Spouse Details:</label>
+            <input type="text" id="spouse_details" formControlName="spouse_details" />
+          </div>
+          <div>
+            <label for="nominee_details"> Nominee Information:</label>
+            <input type="text" id="nominee_details" formControlName="nominee_details" />
+
+          </div>
+
+          <!-- Contact Information Section -->
+          <div>
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" formControlName="phone" />
+          </div>
+          <div>
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" formControlName="email" />
+          </div>
+        </div>
+
+        <div class="modal-btn">
+          <button type="submit" class="update-btn edit-btn">Update</button>
+          <button type="button" (click)="closeEditModal()" class="update-btn edit-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

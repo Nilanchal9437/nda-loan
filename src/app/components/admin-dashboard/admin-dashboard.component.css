@@ -1,0 +1,245 @@
+/* Make the entire container full height */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar styling */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100%;
+  /* background-color: #343a40; */
+  background: #f7f7ff;
+
+  color: #343a40;
+  /* background: var(--Gray, #797979); */
+
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  transition:
+    width 0.3s ease,
+    padding 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar.closed {
+  width: 0;
+  padding: 0;
+}
+
+.sidebar .logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+.sidebar .logo img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+/* Sidebar navigation */
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar nav ul li {
+  margin-bottom: 15px;
+}
+
+.sidebar nav ul li a {
+  color: #343a40;
+  text-decoration: none;
+  padding: 10px;
+  display: block;
+  border-radius: 5px;
+  transition: background 0.2s ease;
+}
+
+.sidebar nav ul li a:hover {
+  background-color: #495057;
+  color: #f0f0f0;
+}
+
+/* Submenu styles */
+.sidebar nav ul .has-submenu > a::after {
+  content: '▼';
+  font-size: 12px;
+  float: right;
+  transition: transform 0.3s ease;
+}
+sidebar nav ul .has-submenu ul {
+  list-style: none;
+  padding-left: 20px;
+  margin-top: 10px;
+  display: none;
+  transition: max-height 0.3s ease;
+}
+.sidebar nav ul .has-submenu.open > ul {
+  display: block;
+}
+
+.sidebar nav ul .has-submenu.open > a::after {
+  transform: rotate(-180deg);
+}
+
+/* Main content wrapper (adjusts based on sidebar) */
+.main-content-wrapper {
+  margin-left: 250px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar.closed + .main-content-wrapper {
+  margin-left: 0;
+}
+
+/* Header styling */
+.header {
+  position: fixed;
+  top: 0;
+  left: 250px;
+  right: 0;
+  height: 60px;
+  background-color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: left 0.3s ease;
+}
+
+.sidebar.closed + .main-content-wrapper .header {
+  left: 0;
+}
+
+/* Toggle button for sidebar */
+.toggle-button {
+  background-color: #243642;
+  color: #ffffff;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 15px;
+  transition: background-color 0.2s ease;
+}
+
+.toggle-button:hover {
+  background-color: #3B3030;
+}
+
+/* User info and profile dropdown */
+.user-info {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.notification-icon {
+  font-size: 20px;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+/* Profile icon and dropdown */
+.user-profile {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.user-profile img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  margin-left: 10px;
+}
+
+/* Profile dropdown menu */
+.profile-menu {
+  padding: 15px 40px;
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.profile-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-menu ul li {
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.profile-menu ul li:hover {
+  background-color: #f0f0f0;
+}
+
+/* Main content area (scrollable) */
+.main-content {
+  margin-top: 60px;
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  background-color: #ffffff;
+}
+
+/* Footer styling */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 10px;
+  background-color: #f1f1f1;
+  font-size: 12px;
+  color: #666;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .sidebar.closed {
+    width: 0;
+    padding: 0;
+  }
+
+  .main-content-wrapper {
+    margin-left: 200px;
+  }
+
+  .sidebar.closed + .main-content-wrapper {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,440 @@
+
+
+.loan-process-container {
+  /* max-width: 90%; */
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.heading h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.heading h2::after {
+  content: "";
+  width: 100px;
+  height: 3px;
+  background-color: #007bff;
+  display: block;
+  margin: 0.5rem auto;
+}
+
+
+.search-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  width: 20%;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 25px 0 0 25px !important;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.search-box:focus {
+  border-color: #4caf50;
+}
+
+.search-section button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 0 25px 25px 0;
+  background-color: #4caf50;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-section button:hover {
+  background-color: #45a049;
+}
+
+.error {
+  color: #ff4d4d;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.loan-process-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loan-process-form fieldset {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.loan-process-form legend {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #555;
+  padding: 0 10px;
+}
+
+/* Responsive Flexbox for Inputs */
+.loan-cal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.loan-cal label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 150px; /* Flex-grow and Flex-basis for responsive design */
+  font-size: 0.95rem;
+}
+
+.loan-cal input,
+.loan-cal select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  transition: border-color 0.3s ease;
+}
+
+.loan-cal input:focus,
+.loan-cal select:focus {
+  border-color: #007bff;
+}
+
+/* Desktop View: All inputs in one row */
+@media (min-width: 768px) {
+  .loan-cal {
+    flex-direction: row;
+  }
+}
+
+/* Mobile View: Each input on a new line */
+@media (max-width: 767px) {
+  .loan-cal label {
+    flex-basis: 100%;
+  }
+}
+
+.btn{
+  display: flex;
+  justify-content: space-evenly;
+}
+
+button.calculat-btn,
+button.submit-btn {
+  width: 200px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: inline-block;
+}
+
+button.calculat-btn {
+  background-color: #28a745;
+  color: #fff;
+  margin-right: 10px;
+}
+
+button.calculat-btn:hover {
+  background-color: #218838;
+}
+
+button.submit-btn {
+  background-color: #17a2b8;
+  color: #fff;
+}
+
+button.submit-btn:hover {
+  background-color: #138496;
+}
+
+.loan-summary,
+.emi-schedule {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.loan-summary h3,
+.emi-schedule h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  text-align: center;
+  color: #333;
+}
+
+.loan-summary p,
+.emi-schedule ul {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #555;
+}
+/* EMI Schedule Container */
+.emi-schedule {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+.emi-schedule h3 {
+  font-size: 1.5rem;
+  text-align: center;
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.emi-schedule ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.emi-schedule li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ddd;
+  font-size: 1rem;
+  color: #555;
+  transition: background-color 0.3s ease;
+}
+
+.emi-schedule li:last-child {
+  border-bottom: none;
+}
+
+.emi-schedule li:hover {
+  background-color: #f1f1f1;
+}
+
+.emi-schedule .emi-date,
+.emi-schedule .emi-amount,
+.emi-schedule .emi-status {
+  flex: 1;
+  padding: 0 10px;
+}
+
+/* Status Colors */
+.emi-schedule .emi-status {
+  font-weight: bold;
+  text-align: right;
+}
+
+.emi-status.paid {
+  color: #28a745;
+}
+
+.emi-status.pending {
+  color: #ff9800;
+}
+
+.emi-status.overdue {
+  color: #ff4d4d;
+}
+
+
+/*  */
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background: rgba(255, 255, 255, 0.8); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Spinner */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile View Adjustments */
+@media (max-width: 767px) {
+  /* Adjust Loan Process Container */
+  .loan-process-container {
+    padding: 10px;
+  }
+
+  /* Stack Search Section Inputs Vertically */
+  .search-section {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+    border-radius: 25px !important;
+  }
+
+  .search-section button {
+    width: 100%;
+    border-radius: 25px;
+  }
+
+  /* Loan Calculation Inputs in One Column */
+  .loan-cal label {
+    flex-basis: 100%; /* Ensure inputs take full width */
+  }
+
+  /* Adjust Buttons to Full Width */
+  .btn {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  button.calculat-btn,
+  button.submit-btn {
+    width: 100%;
+  }
+
+  /* Adjust Loan Summary & EMI Schedule */
+  .loan-summary,
+  .emi-schedule {
+    padding: 10px;
+  }
+
+  .emi-schedule ul {
+    padding: 0;
+  }
+
+  .emi-schedule li {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .emi-date,
+  .emi-amount,
+  .emi-status {
+    width: 100%; /* Ensure each takes a full line on small screens */
+  }
+}
+
+.emi-schedule {
+  margin: 20px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.emi-schedule h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: #333;
+  text-align: center;
+}
+
+.emi-schedule table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.emi-schedule table th,
+.emi-schedule table td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+}
+
+.emi-schedule table th {
+  background-color: #f4f4f4;
+  color: #555;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.emi-schedule table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.emi-schedule table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+.emi-schedule table td {
+  color: #333;
+}
+
+.emi-schedule table td.paid {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.emi-schedule table td.pending {
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.emi-schedule table td.overdue {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .emi-schedule table th,
+  .emi-schedule table td {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .emi-schedule h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .emi-schedule table th,
+  .emi-schedule table td {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
+  .emi-schedule h3 {
+    font-size: 1rem;
+  }
+}
+ 

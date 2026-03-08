@@ -1,0 +1,238 @@
+.repayments-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.repayments-container h2 {
+  text-align: center;
+  color: #333333;
+  margin-bottom: 20px;
+}
+
+.search-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  width: 30%;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 25px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.search-box:focus {
+  border-color: #4caf50;
+}
+
+.date-box {
+  width: 30%;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 25px 0 0 25px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  margin-left: 10px;
+}
+
+.date-box:focus {
+  border-color: #4caf50;
+}
+
+.search-section button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 0 25px 25px 0;
+  background-color: #4caf50;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-section button:hover {
+  background-color: #45a049;
+}
+
+.error-message {
+  color: #e53935;
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.emi-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+input[type='number'] {
+  width: 80%;
+  padding: 8px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s ease-in-out;
+}
+
+input[type='number']:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 5px rgba(25, 118, 210, 0.5);
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #1976d2;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+input[type='checkbox']:hover {
+  transform: scale(1.1);
+}
+
+.total-amount {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.total-amount p {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.total-amount button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #2196f3;
+  color: #ffffff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.total-amount button:hover {
+  background-color: #1976d2;
+}
+
+/* ----------- receiipt talble */
+
+.receipt-container {
+  /* width: 600px; */
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.receipt-title {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.receipt-section,
+.loan-details,
+.repayment-details {
+  margin-bottom: 20px;
+}
+
+.receipt-section p,
+.loan-details p,
+.repayment-details p {
+  margin: 5px 0;
+  font-size: 16px;
+  color: #555;
+}
+
+h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #eee;
+  margin: 20px 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+table th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  margin-top: 15px;
+}
+
+.pay-more {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    transform 0.2s;
+}
+
+.pay-more:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+.pay-more:active {
+  background-color: #004494;
+  transform: scale(0.98);
+}
+
+.pay-more:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.footer {
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+  margin-top: 20px;
+}

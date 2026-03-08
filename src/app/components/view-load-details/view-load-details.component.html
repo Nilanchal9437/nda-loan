@@ -1,0 +1,204 @@
+<div class="heading" *ngIf="userRole !='user'">
+  <h2>Search Loan Details</h2>
+</div>
+
+<div class="loan-search-box" *ngIf="userRole !='user'">
+  <div class="search-section">
+    <input type="text" placeholder="Enter User ID" [(ngModel)]="userId" class="search-box"
+      (keydown.enter)="searchLoans()" />
+    <button (click)="searchLoans()">Search</button>
+  </div>
+
+</div>
+
+
+<!-- <div *ngIf="viewloansTable">
+  <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div *ngIf="loans.length > 0">
+    <table id="loan-table" border="1" width="100%" cellspacing="0" cellpadding="5">
+      <thead>
+        <tr>
+          <th>Loan ID</th>
+          <th>Loan Type</th>
+          <th>Approved Amount</th>
+          <th>Interest Rate (%)</th>
+          <th>Loan Term (Months)</th>
+          <th>Processing Fees</th>
+          <th>Other Fees</th>
+          <th>EMI/Month</th>
+          <th>Paid EMI</th>
+          <th>Due EMI</th>
+          <th>Paid Amount</th>
+          <th>Due Amount</th>
+          <th>Status</th>
+          <th>Approved By</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let loan of displayedLoans">
+          <td>{{ loan.id }}</td>
+          <td>{{ loan.loan_type }}</td>
+          <td>{{ loan.approve_amount }}</td>
+          <td>{{ loan.interest_rate }}</td>
+          <td>{{ loan.loan_term_months }}</td>
+          <td>{{ loan.processing_fees }}</td>
+          <td>{{ loan.other_fees }}</td>
+          <td>{{ loan.emi_amount }}</td>
+          <td>{{ loan.paid_amount_count }}</td>
+          <td>{{ loan.due_amount_count }}</td>
+          <td>{{ loan.paid_amount | number: '1.2-2' }}</td>
+          <td>{{ loan.due_amount | number: '1.2-2' }}</td>
+          <td>{{ loan.loan_status }}</td>
+          <td>{{ loan.admin_name }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+        Previous
+      </button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+        Next
+      </button>
+    </div>
+    <div class="actions">
+      <button (click)="printTable()">Print</button>
+      <button (click)="downloadBillingHistoryPDF()">Download as PDF</button>
+    </div>
+  </div>
+
+  <p *ngIf="loans.length === 0 && !errorMessage">No loan details found for this User ID.</p>
+</div> -->
+
+<!-- All Loans Section -->
+<!-- <div *ngIf="viewallLoansTable">
+  <table mat-table [dataSource]="allLoans" class="mat-elevation-z8" multiTemplateDataRows>
+    <ng-container matColumnDef="user_name">
+      <th mat-header-cell *matHeaderCellDef> User Name/Email </th>
+      <td mat-cell *matCellDef="let element"> {{ element.user.name }} <br> {{element.user.email}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="loans">
+      <th mat-header-cell *matHeaderCellDef> Loans </th>
+      <td mat-cell *matCellDef="let element">
+        <table mat-table [dataSource]="element.loans" class="nested-table">
+          <ng-container matColumnDef="loan_id">
+            <th mat-header-cell *matHeaderCellDef> Loan ID </th>
+            <td mat-cell *matCellDef="let loan"> {{ loan.id }} </td>
+          </ng-container>
+          <ng-container matColumnDef="loan_type">
+            <th mat-header-cell *matHeaderCellDef> Loan Type </th>
+            <td mat-cell *matCellDef="let loan"> {{ loan.loan_type }} </td>
+          </ng-container>
+          <ng-container matColumnDef="loan_amount">
+            <th mat-header-cell *matHeaderCellDef> Amount </th>
+            <td mat-cell *matCellDef="let loan"> {{ loan.approve_amount | currency }} </td>
+          </ng-container>
+          <ng-container matColumnDef="loan_status">
+            <th mat-header-cell *matHeaderCellDef> Status </th>
+            <td mat-cell *matCellDef="let loan"> {{ loan.loan_status }} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['loan_id', 'loan_type', 'loan_amount', 'loan_status']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['loan_id', 'loan_type', 'loan_amount', 'loan_status'];"></tr>
+        </table>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['user_name', 'loans']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['user_name', 'loans'];"></tr>
+  </table>
+</div> -->
+
+<!-- <div class="container">
+  <div class="table-wrapper">
+    <div class="table-scroll-container">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>MONTH & YEAR</th>
+            <th>VOUCHER NO.</th>
+            <th>DATE</th>
+            <th colspan="2">COMM. DEPOSIT</th>
+            <th colspan="2">SHARE</th>
+            <th colspan="4">LONG TERM LOAN</th>
+            <th colspan="4">SHORT TERM LOAN</th>
+            <th colspan="2">SURETY I</th>
+            <th colspan="2">SURETY II</th>
+            <th>TOTAL RECOVER</th>
+          </tr>
+          <tr>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th>TD</th>
+            <th>TOTAL</th>
+            <th>SC</th>
+            <th>TOTAL</th>
+            <th>NEW LOAN</th>
+            <th>INSTALL RECOVER</th>
+            <th>INTEREST RECOVER</th>
+            <th>BALANCE DUE</th>
+            <th>NEW LOAN</th>
+            <th>INSTALL RECOVER</th>
+            <th>INTEREST RECOVER</th>
+            <th>BALANCE DUE</th>
+            <th>INSTALL</th>
+            <th>TOTAL</th>
+            <th>INSTALL</th>
+            <th>TOTAL</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="3">PREVIOUS MONTH BALANCE</td>
+            <td>--</td>
+            <td>{{ previousMonthBalance.commDeposit }}</td>
+            <td>--</td>
+            <td>{{ previousMonthBalance.share }}</td>
+            <td>--</td>
+            <td>--</td>
+            <td>--</td>
+            <td>{{ previousMonthBalance.longTermLoan }}</td>
+            <td>--</td>
+            <td>--</td>
+            <td>--</td>
+            <td>{{ previousMonthBalance.shortTermLoan }}</td>
+            <td>--</td>
+            <td>{{ previousMonthBalance.suretyI }}</td>
+            <td>--</td>
+            <td>{{ previousMonthBalance.suretyII }}</td>
+            <td>--</td>
+          </tr>
+          <tr *ngFor="let row of data">
+            <td>{{ row.monthYear }}</td>
+            <td>{{ row.voucherNo }}</td>
+            <td>{{ row.date }}</td>
+            <td>{{ row.commDeposit.td }}</td>
+            <td>{{ row.commDeposit.total }}</td>
+            <td>{{ row.share.sc }}</td>
+            <td>{{ row.share.total }}</td>
+            <td>{{ row.longTermLoan.newLoan }}</td>
+            <td>{{ row.longTermLoan.installRecover }}</td>
+            <td>{{ row.longTermLoan.interestRecover }}</td>
+            <td>{{ row.longTermLoan.balanceDue }}</td>
+            <td>{{ row.shortTermLoan.newLoan }}</td>
+            <td>{{ row.shortTermLoan.installRecover }}</td>
+            <td>{{ row.shortTermLoan.interestRecover }}</td>
+            <td>{{ row.shortTermLoan.balanceDue }}</td>
+            <td>{{ row.suretyI.install }}</td>
+            <td>{{ row.suretyI.total }}</td>
+            <td>{{ row.suretyII.install }}</td>
+            <td>{{ row.suretyII.total }}</td>
+            <td>{{ calculateTotalRecovery(row) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div> -->
+

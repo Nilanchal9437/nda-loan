@@ -1,0 +1,108 @@
+<div>
+  <h2>Department EMI Recovery List</h2>
+
+  <div class="search-form">
+    <form [formGroup]="departmentRecoveryForm" (ngSubmit)="onSubmit()">
+      <div class="date-sec">
+        <div>
+          <label>
+            Start Date:
+            <input type="date" formControlName="start_date" placeholder="Enter Date" />
+            <div
+              *ngIf="departmentRecoveryForm.get('start_date')?.invalid && departmentRecoveryForm.get('start_date')?.touched"
+              class="error">
+              Date is required.
+            </div>
+          </label>
+        </div>
+        <div>
+
+          <label>
+            End Date:
+            <input type="date" formControlName="end_date" placeholder="Enter Date" />
+            <div
+              *ngIf="departmentRecoveryForm.get('end_date')?.invalid && departmentRecoveryForm.get('start_date')?.touched"
+              class="error">
+              Date is required.
+            </div>
+          </label>
+        </div>
+      </div>
+      <div>
+        <label>Select Department:</label>
+        <select id="deperment_id" formControlName="deperment_id" style="width: 100%;" placeholder="Select Department">
+          <option *ngFor="let department of departments" [value]="department.id">
+            {{ department.name }}
+          </option>
+        </select>
+        <div
+          *ngIf="departmentRecoveryForm.controls['deperment_id'].invalid && departmentRecoveryForm.controls['deperment_id'].touched"
+          class="error">
+          Department is required.
+        </div>
+      </div>
+
+      <!-- Submit and Cancel Buttons -->
+      <button type="submit" [disabled]="departmentRecoveryForm.invalid">Submit</button>
+    </form>
+  </div>
+
+  <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div *ngIf="recoveryData.length > 0">
+    <table id="recovery-table" border="1" width="100%" cellspacing="0" cellpadding="5">
+      <thead>
+        <tr>
+          <th>Sl. No</th>
+          <th>Name</th>
+          <th>Long Term Loan</th>
+          <th>Short Term Loan</th>
+          <th>CD</th>
+          <th>SC</th>
+          <th>SUR I</th>
+          <th>SUR II</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of displayedData; let i = index">
+          <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+          <td>{{ record.user_name }}</td>
+          <td>{{ record.long_term_loan_total }}</td>
+          <td>{{ record.short_term_loan_total }}</td>
+          <td>{{ record.cd_total }}</td>
+          <td>{{ record.sd_total }}</td>
+          <td>{{ record.s1_total }}</td>
+          <td>{{ record.s2_total }}</td>
+          <td>{{ record.total }}</td>
+        </tr>
+    
+        <!-- Grand Total Row -->
+        <tr class="grand-total-row">
+          <td colspan="2"><strong>Grand Total</strong></td>
+          <td><strong>{{ grandTotals.longTermLoan }}</strong></td>
+          <td><strong>{{ grandTotals.shortTermLoan }}</strong></td>
+          <td><strong>{{ grandTotals.cd }}</strong></td>
+          <td><strong>{{ grandTotals.sd }}</strong></td>
+          <td><strong>{{ grandTotals.s1 }}</strong></td>
+          <td><strong>{{ grandTotals.s2 }}</strong></td>
+          <td><strong>{{ grandTotals.total }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    
+
+    <div class="pagination">
+      <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">Previous</button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+    </div>
+
+    <div class="actions">
+      <button (click)="printTable()">Print</button>
+      <button (click)="saveAsPDF()">Save as PDF</button>
+    </div>
+  </div>
+
+  <!-- <p *ngIf="recoveryData.length === 0 && !errorMessage">No recovery data found for the selected criteria.</p> -->
+</div>

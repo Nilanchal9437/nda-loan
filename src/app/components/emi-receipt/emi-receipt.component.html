@@ -1,0 +1,80 @@
+<div class="receipt-form-container">
+  <h2>Enter EMI Payment Details</h2>
+  <!-- Search Box -->
+  <div class="search-section">
+    <input type="text" [(ngModel)]="userId" placeholder="Enter User ID" class="search-box" />
+    <input type="date" [(ngModel)]="searchDate" class="date-box" />
+    <button (click)="searchUser()">Get Receipt</button>
+  </div>
+
+  <!-- Error Message -->
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+</div>
+
+<!-- Receipt Container -->
+<div *ngIf="emiDetails && emiDetails.loans.length > 0" class="receipt-container">
+  <h2 class="receipt-title">Payment Receipt</h2>
+
+  <div class="receipt-section">
+    <p><strong>Date:</strong> {{ currentDate }}</p>
+    <p><strong>User Email:</strong> {{ emiDetails.user_email }}</p>
+    <p><strong>Total EMI Amount:</strong> ₹{{ emiDetails.total_emi_amount }}</p>
+  </div>
+
+  <hr />
+
+  <div class="repayment-details">
+    <h3>Repayment Details</h3>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Loan ID</th>
+          <th>Loan Type</th>
+          <th>Approved Amount</th>
+          <th>Interest Rate (%)</th>
+          <th>Loan Term (Months)</th>
+          <th>EMI Date</th>
+          <th>EMI Amount</th>
+          <th>Paid Amount</th>
+          <th>SD</th>
+          <th>CS</th>
+          <th>S1</th>
+          <th>S2</th>
+          <th>Status</th>
+          <th>Paid Date</th>
+          <th>Paid To</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let loan of emiDetails.loans">
+          <tr>
+            <td [attr.rowspan]="loan.repayment.length + 1">{{ loan.id }}</td>
+            <td [attr.rowspan]="loan.repayment.length + 1">{{ loan.loan_type }}</td>
+            <td [attr.rowspan]="loan.repayment.length + 1">₹{{ loan.approve_amount }}</td>
+            <td [attr.rowspan]="loan.repayment.length + 1">{{ loan.interest_rate }}</td>
+            <td [attr.rowspan]="loan.repayment.length + 1">{{ loan.loan_term_months }}</td>
+          </tr>
+          <tr *ngFor="let emi of loan.repayment">
+            <td>{{ emi.emi_date | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ emi.emi_amount }}</td>
+            <td>{{ emi.emi_paid }}</td>
+            <td>{{ emi.sd_total }}</td>
+            <td>{{ emi.cd_total }}</td>
+            <td>{{ emi.s1_total }}</td>
+            <td>{{ emi.s2_total }}</td>
+            <td>{{ emi.status | uppercase }}</td>
+            <td>{{ emi.paid_date | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ emi.admin_name }}</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+  <hr />
+
+  <div class="footer">
+    <p>Thank you for your payment!</p>
+    <p>If you have any questions, contact us at support@nad.com</p>
+  </div>
+</div>

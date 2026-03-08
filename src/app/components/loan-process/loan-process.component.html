@@ -1,0 +1,149 @@
+<!-- Loading Spinner -->
+<div *ngIf="loading" class="loading-overlay">
+  <div class="spinner"></div>
+</div>
+
+<div class="loan-process-container">
+  <div class="heading">
+    <h2>Loan Processing</h2>
+  </div>
+
+  <div class="loan-search-box">
+    <div class="search-section">
+      <input type="text" [(ngModel)]="searchQuery" (input)="onSearchQueryChange()" placeholder="Enter User ID" (keydown.enter)="onSearchUser() "
+        class="search-box" />
+      <button (click)="onSearchUser()">Search</button>
+    </div>
+
+     <!-- Error Message if Search Query is Empty -->
+    <p *ngIf="showEmptySearchMessage" class="error">Please enter a User ID to search.</p>
+    <!-- Error Message if User Not Found -->
+    <p *ngIf="userNotFound" class="error">User not found. Please check the ID and try again.</p>
+  </div>
+
+  <div class="loan-process-form">
+    <form *ngIf="userFound" [formGroup]="loanForm">
+      <fieldset>
+        <legend>Loan Calculation</legend>
+
+        <div class="loan-cal">
+          <label>
+            Loan Amount:
+            <input type="number" formControlName="approve_amount">
+          </label>
+
+          <label>
+            Loan Type:
+            <select formControlName="loan_type">
+              <option value="short-term">Short Term</option>
+              <option value="long-term">Long Term</option>
+            </select>
+          </label>
+
+          <label>
+            Duration (Months):
+            <input type="number" formControlName="loan_term_months">
+          </label>
+
+          <label>
+            Interest Rate (% P.A.):
+            <input type="number" formControlName="interest_rate">
+          </label>
+
+          <label>
+            Processing Fee:
+            <input type="number" formControlName="processing_fees">
+          </label>
+
+          <label>
+            Other Fees:
+            <input type="number" formControlName="other_fees">
+          </label>
+
+          <label>
+            EMI Start Date:
+            <input type="date" formControlName="emi_date"  [min]="minDate"/>
+          </label>
+        </div>
+
+      </fieldset>
+
+     
+      <div class="btn">
+         <!-- Calculate and Submit Buttons -->
+      <button type="button" (click)="onCalculate()" [disabled]="loanForm.invalid" class="calculat-btn">Calculate</button>
+      <button type="button" (click)="onSubmit()" [disabled]="!calculated" class="submit-btn">Submit</button>
+
+      </div>
+
+      <!-- Loan Details Display -->
+      <div *ngIf="calculated">
+        <h3>Loan Summary</h3>
+        <p>Loan Amount: {{ loanDetails.approve_amount }}</p>
+        <p>Processing Fee: {{ loanDetails.processing_fees }}</p>
+        <p>Other Fees: {{ loanDetails.other_fees }}</p>
+        <p>Interest Rate: {{ loanDetails.interestRate }}%</p>
+        <p><strong>Net Disbursed Amount:</strong> {{ loanDetails.netDisbursedAmount }}</p>
+        <p><strong>Total Loan Amount (including fees):</strong> {{ loanDetails.totalLoanAmount }}</p>
+        <p><strong>Total Payable Amount (including EMI and fees):</strong> {{ loanDetails.totalPayableAmount }}</p>
+        <p><strong>EMI Amount:</strong> {{ loanDetails.emiAmount }}</p>
+      </div>
+
+      <!-- EMI Schedule Display -->
+      <!-- <div *ngIf="emiSchedule.length > 0" class="emi-schedule">
+        <h3>EMI Schedule</h3>
+        <ul>
+          <li *ngFor="let emi of emiSchedule">
+            <span class="emi-date">Date: {{ emi.emi_date | date: 'dd/MM/yyyy' }}</span>
+            <span class="emi-amount">Amount: {{ emi.emi_amount }}</span>
+            <span class="emi-status" [ngClass]="{
+              'paid': emi.status === 'Paid',
+              'pending': emi.status === 'Pending',
+              'overdue': emi.status === 'Overdue'
+            }">
+              Status: {{ emi.status }}
+            </span>
+          </li>
+        </ul>
+      </div> -->
+
+      <!-- EMI Schedule Display -->
+<div *ngIf="emiSchedule.length > 0" class="emi-schedule">
+  <h3>EMI Schedule</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>EMI Amount</th>
+        <th>Interest Recover (₹)</th>
+        <th>Install Recover (₹)</th>
+        <th>Balance Due (₹)</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emi of emiSchedule">
+        <td>{{ emi.emi_date | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ emi.emi_amount }}</td>
+        <td>{{ emi.interest_recover }}</td>
+        <td>{{ emi.install_recover }}</td>
+        <td>{{ emi.balance_due }}</td>
+        <td [ngClass]="{
+          'paid': emi.status === 'Paid',
+          'pending': emi.status === 'Pending',
+          'overdue': emi.status === 'Overdue'
+        }">
+          {{ emi.status }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+    </form>
+
+  </div>
+
+</div>

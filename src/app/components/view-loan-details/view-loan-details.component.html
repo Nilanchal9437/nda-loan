@@ -1,0 +1,68 @@
+<div class="loan-container">
+    <div class="heading">
+        <h2>Search Loan Details</h2>
+      </div>
+
+    <form [formGroup]="loanForm" (ngSubmit)="searchLoans()">
+        <div class="search-section">
+            <input type="text" id="userId" formControlName="userId" placeholder="Enter User ID" class="search-box"/>
+            <button type="submit" [disabled]="isLoading">Search</button>
+        </div>
+        
+    </form>
+
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <div *ngIf="isLoading" class="loading">Loading...</div>
+
+    <table *ngIf="loans.length > 0" class="loan-table">
+        <thead>
+            <tr>
+                <th>Loan ID</th>
+                <th>Amount</th>
+                <th>Interest Rate</th>
+                <th>Tenure</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let loan of loans">
+                <!-- Clickable Loan Row -->
+                <tr (click)="toggleRepaymentTable(loan.id)" [class.selected]="selectedLoanId === loan.id">
+                    <td>{{ loan.id }}</td>
+                    <td>{{ loan.approve_amount }}</td>
+                    <td>{{ loan.interest_rate }}%</td>
+                    <td>{{ loan.loan_term_months }} months</td>
+                    <td>{{ loan.loan_status }}</td>
+                </tr>
+
+                <!-- Repayment Details (Shown when row is clicked) -->
+                <tr *ngIf="selectedLoanId === loan.id">
+                    <td colspan="5">
+                        <table class="repayment-table">
+                            <thead>
+                                <tr>
+                                    <th>EMI Date</th>
+                                    <th>EMI Amount</th>
+                                    <th>Interest</th>
+                                    <th>Principal</th>
+                                    <th>Paid Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let repayment of loan.repayment">
+                                    <td>{{ repayment.emi_date | date: 'yyyy-MM-dd' }}</td>
+                                    <td>{{ repayment.emi_amount }}</td>
+                                    <td>{{ repayment.interest }}%</td>
+                                    <td>{{ repayment.principal }}</td>
+                                    <td>{{ repayment.emi_paid }}</td>
+                                    <td>{{ repayment.status }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+</div>

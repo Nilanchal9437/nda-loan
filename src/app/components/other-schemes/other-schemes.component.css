@@ -1,0 +1,168 @@
+.loan-process-container {
+  /* max-width: 90%; */
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.heading h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.heading h2::after {
+  content: '';
+  width: 100px;
+  height: 3px;
+  background-color: #007bff;
+  display: block;
+  margin: 0.5rem auto;
+}
+
+.search-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  width: 20%;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 25px 0 0 25px !important;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.search-box:focus {
+  border-color: #4caf50;
+}
+
+.search-section button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 0 25px 25px 0;
+  background-color: #4caf50;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-section button:hover {
+  background-color: #45a049;
+}
+
+.error {
+  color: #ff4d4d;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background: rgba(255, 255, 255, 0.8); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Spinner */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+fieldset {
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+.form-container {
+    display: flex;
+    gap: 20px; /* Spacing between form groups */
+    justify-content: space-between;
+    align-items: center; /* Align labels and inputs vertically */
+    flex-wrap: wrap; /* Ensure it adjusts for smaller screens */
+}
+
+.form-container div {
+    flex: 1; /* Ensure each group takes equal space */
+    display: flex;
+    flex-direction: column; /* Stack label and input */
+    min-width: 150px; /* Ensure a consistent minimum width */
+}
+
+label {
+    margin-bottom: 5px; /* Add spacing between label and input */
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%; /* Fill the parent's width */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* Buttons */
+.submit-btn {
+  padding: 12px 20px;
+  background-color: #17a2b8;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-align: center;
+}
+
+.submit-btn:hover {
+  background-color: #138496;
+}
+
+/* Media Queries for Responsive Design */
+@media (max-width: 767px) {
+  .search-box {
+    width: 100%;
+  }
+
+  .loan-cal label {
+    flex-basis: 100%;
+  }
+}

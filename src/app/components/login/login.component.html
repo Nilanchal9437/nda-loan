@@ -1,0 +1,82 @@
+<div class="login-container">
+  <div class="login-form">
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="Logo" />
+      <h1>N.A.D SERVICE CO</h1>
+    </div>
+
+    <div class="login-signup">
+      <a href="#" (click)="switchToSignUp($event)" [class.active]="!isLoginMode">Sign Up</a>
+      <a href="#" (click)="switchToLogin($event)" [class.active]="isLoginMode">Login</a>
+    </div>
+
+    <h2 *ngIf="isLoginMode">Welcome Back!</h2>
+    <h2 *ngIf="!isLoginMode">Welcome to N.A.D SERVICE CO!</h2>
+
+    <!-- Login Form -->
+    <form *ngIf="isLoginMode" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <label for="email">Email</label>
+      <input type="email" id="email" formControlName="email" placeholder="Enter your email" />
+      <div *ngIf="loginForm.controls['email'].invalid && loginForm.controls['email'].touched" class="error-message">
+        Valid email is required.
+      </div>
+
+      <label for="password">Password</label>
+      <div class="password-container">
+        <input [type]="passwordVisible ? 'text' : 'password'" id="password" formControlName="password"
+          placeholder="Enter your password" />
+        <span class="show-password" (click)="togglePasswordVisibility()">👁️</span>
+        <div *ngIf="loginForm.controls['password'].invalid && loginForm.controls['password'].touched"
+          class="error-message">
+          Password must be at least 8 characters.
+        </div>
+        <div *ngIf="isLoginMode" class="forgot-password">
+          <a (click)="navigateTo('forgot-password')">Forgot Password?</a>
+        </div>
+
+      </div>
+
+
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- Sign-Up Form -->
+    <form *ngIf="!isLoginMode" [formGroup]="signUpForm" (ngSubmit)="onSignUp()">
+      <label for="name">Name</label>
+      <input type="text" id="name" formControlName="name" placeholder="Enter your name" />
+      <div *ngIf="signUpForm.controls['name'].invalid && signUpForm.controls['name'].touched" class="error-message">
+        Name is required.
+      </div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" formControlName="email" placeholder="Enter your email" />
+      <div *ngIf="signUpForm.controls['email'].invalid && signUpForm.controls['email'].touched" class="error-message">
+        Valid email is required.
+      </div>
+
+      <label for="password">Password</label>
+      <input [type]="passwordVisible ? 'text' : 'password'" id="password" formControlName="password"
+        placeholder="Enter your password" />
+      <div *ngIf="signUpForm.controls['password'].invalid && signUpForm.controls['password'].touched"
+        class="error-message">
+        Password must be at least 6 characters.
+      </div>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+
+    <!-- Loader -->
+    <div *ngIf="loading" class="loader-container">
+      <div class="loader"></div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  </div>
+  <div class="login-image">
+    <div>
+      <img src="assets/images/login.jpeg" alt="People using a laptop" />
+    </div>
+  </div>
+</div>

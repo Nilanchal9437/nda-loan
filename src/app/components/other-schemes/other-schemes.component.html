@@ -1,0 +1,115 @@
+<!-- Loading Spinner -->
+<div *ngIf="loading" class="loading-overlay">
+    <div class="spinner"></div>
+</div>
+
+<div class="loan-process-container">
+    <div class="heading">
+        <h2>Other Schemes</h2>
+    </div>
+
+    <div class="loan-search-box">
+        <div class="search-section">
+            <input type="text" [(ngModel)]="searchQuery" (input)="onSearchQueryChange()" placeholder="Enter User ID"
+                (keydown.enter)="onSearchUser() " class="search-box" />
+            <button (click)="onSearchUser()">Search</button>
+        </div>
+
+        <!-- Error Message if Search Query is Empty -->
+        <p *ngIf="showEmptySearchMessage" class="error">Please enter a User ID to search.</p>
+        <!-- Error Message if User Not Found -->
+        <p *ngIf="userNotFound" class="error">User not found. Please check the ID and try again.</p>
+    </div>
+
+    <div class="loan-process-form" *ngIf="userFound">
+        <form [formGroup]="schemesForm" (ngSubmit)="onSubmit()">
+            <fieldset formGroupName="commDeposit">
+                <legend>COMM. DEPOSIT</legend>
+                <div class="form-container">
+                    <div class="loan-cal">
+                        <label>Amount:</label>
+                        <input type="number" formControlName="amount" />
+                    </div>
+                    <div>
+                        <label>Status:</label>
+                        <select formControlName="status">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>EMI Start Date:</label>
+                        <input type="date" formControlName="emi_date" [min]="minDate" />
+                    </div>
+                </div>
+            </fieldset>
+        
+            <fieldset formGroupName="share">
+                <legend>SHARE</legend>
+                <div class="form-container">
+                    <div>
+                        <label>Amount:</label>
+                        <input type="number" formControlName="amount" />
+                    </div>
+                    <div>
+                        <label>Status:</label>
+                        <select formControlName="status">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>EMI Start Date:</label>
+                        <input type="date" formControlName="emi_date" [min]="minDate" />
+                    </div>
+                </div>
+            </fieldset>
+        
+            <fieldset formGroupName="suretyFirst">
+                <legend>SUREITY I st</legend>
+                <div class="form-container">
+                    <div>
+                        <label>Amount:</label>
+                        <input type="number" formControlName="amount" />
+                    </div>
+                    <div>
+                        <label>Status:</label>
+                        <select formControlName="status">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>EMI Start Date:</label>
+                        <input type="date" formControlName="emi_date" [min]="minDate" />
+                    </div>
+                </div>
+            </fieldset>
+        
+            <fieldset formGroupName="suretySecond">
+                <legend>SUREITY II nd</legend>
+                <div class="form-container">
+                    <div>
+                        <label>Amount:</label>
+                        <input type="number" formControlName="amount" />
+                    </div>
+                    <div>
+                        <label>Status:</label>
+                        <select formControlName="status">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>EMI Start Date:</label>
+                        <input type="date" formControlName="emi_date" [min]="minDate" />
+                    </div>
+                </div>
+            </fieldset>
+        
+            <button type="submit" [disabled]="loading || schemesForm.invalid" class="submit-btn">Submit</button>
+        </form>
+        
+    </div>
+
+</div>

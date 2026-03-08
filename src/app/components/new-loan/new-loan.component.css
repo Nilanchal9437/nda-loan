@@ -1,0 +1,349 @@
+/* General Form Styles */
+form {
+  max-width: 80%;
+  margin: 1rem auto;
+  padding: 2rem;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+form h2 {
+  text-align: center;
+  font-size: 1.8em;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+form h2::after {
+  content: "";
+  width: 100px;
+  height: 3px;
+  background-color: #007bff;
+  display: block;
+  margin: 0.5rem auto;
+}
+
+/* Fieldset and Legend */
+fieldset {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+legend {
+  font-weight: bold;
+  font-size: 1.15em;
+  color: #444;
+  padding: 0 0.5rem;
+  background: #f9f9f9;
+  border-radius: 4px;
+}
+
+/* Section and Field Layout */
+.personal-info, .kyc-info, .employment-info, .family-info, .contact-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95em;
+  font-weight: 500;
+  color: #555;
+}
+
+input[type="text"], input[type="date"], input[type="tel"], input[type="email"], input[type="file"], input[type="password"],textarea, select {
+  padding: 0.75rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+  color: #333;
+  background-color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="date"]:focus, input[type="tel"]:focus, input[type="email"]:focus, textarea:focus, select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Error Message Styling */
+.error {
+  font-size: 0.85em;
+  color: #d9534f;
+  margin-top: 0.3rem;
+}
+
+/* Button Styling */
+button[type="submit"], button[type="button"] {
+  width: 130px;
+  padding: 0.75rem;
+  font-size: 1em;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+button[type="submit"] {
+  background-color: #28a745;
+  margin-right: 1rem;
+}
+
+button[type="submit"]:hover {
+  background-color: #218838;
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+}
+
+button[type="button"] {
+  background-color: #dc3545;
+}
+
+button[type="button"]:hover {
+  background-color: #c82333;
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
+}
+
+button[disabled] {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.text-danger {
+  color: #dc3545;
+  font-size: 0.875rem;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+/* Responsive Styling */
+@media (max-width: 600px) {
+  .personal-info, .kyc-info, .employment-info, .family-info, .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  form h2 {
+    font-size: 1.5em;
+  }
+}
+
+
+/* Overlay for the popup */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Popup container */
+.popup {
+  background: #ffffff;
+  padding: 2rem;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: slideIn 0.3s ease;
+  position: relative;
+  font-family: Arial, sans-serif;
+}
+
+/* Close icon */
+.close-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Popup header */
+.popup h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* Popup content */
+.popup p {
+  font-size: 1rem;
+  color: #555;
+  margin: 0.5rem 0;
+}
+
+.popup p strong {
+  color: #333;
+}
+
+/* Button styles */
+.popup button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin: 0.5rem 0.25rem;
+}
+
+/* Primary button */
+.popup button:first-of-type {
+  background-color: #4caf50;
+}
+
+.popup button:first-of-type:hover {
+  background-color: #43a047;
+}
+
+/* Secondary button */
+.popup button:last-of-type {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.popup button:last-of-type:hover {
+  background-color: #bdbdbd;
+}
+
+/* Animation for popup */
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid transparent;
+  border-radius: 50%;
+  border-top: 4px solid #1a1aff; /* Blue loader color */
+  border-right: 4px solid #1a1aff; /* Blue loader color */
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* Mobile and Tablet Styles */
+@media (max-width: 1024px) {
+  /* For devices smaller than 1024px (tablet and below) */
+  form {
+    max-width: 95%;
+    padding: 1.5rem;
+  }
+
+  fieldset {
+    padding: 1rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+  }
+
+  input,
+  textarea,
+  select {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .personal-info,
+  .kyc-info,
+  .employment-info,
+  .family-info,
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  /* For devices smaller than 768px (mobile) */
+  form {
+    padding: 15px;
+    font-size: 14px;
+    margin: 0 auto;
+  }
+
+  fieldset {
+    padding: 0.75rem;
+  }
+
+  legend {
+    font-size: 1rem;
+  }
+
+  input,
+  textarea,
+  select {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  button {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+}

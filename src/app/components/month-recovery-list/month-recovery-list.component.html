@@ -1,0 +1,86 @@
+<div>
+  <h2>Monthly EMI Recovery List</h2>
+
+  <div class="search-form">
+      <form [formGroup]="monthlyRecoveryForm" (ngSubmit)="onSubmit()">
+          <div class="date-form">
+              <div>
+                  <label>
+                      Start Date:
+                      <input type="date" formControlName="start_date" placeholder="Enter Date" />
+                      <div *ngIf="monthlyRecoveryForm.get('start_date')?.invalid && monthlyRecoveryForm.get('start_date')?.touched" class="error">
+                          Date is required.
+                      </div>
+                  </label>
+              </div>
+              <div>
+                  <label>
+                      End Date:
+                      <input type="date" formControlName="end_date" placeholder="Enter Date" />
+                      <div *ngIf="monthlyRecoveryForm.get('end_date')?.invalid && monthlyRecoveryForm.get('start_date')?.touched" class="error">
+                          Date is required.
+                      </div>
+                  </label>
+              </div>
+          </div>
+
+          <!-- Submit and Cancel Buttons -->
+          <button type="submit" [disabled]="monthlyRecoveryForm.invalid">Submit</button>
+      </form>
+  </div>
+
+  <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div *ngIf="recoveryData.length > 0">
+      <table id="recovery-table" border="1" width="100%" cellspacing="0" cellpadding="5">
+          <thead>
+              <tr>
+                  <th>Sl. No</th>
+                  <th>Name</th>
+                  <th>Long Term Loan</th>
+                  <th>Short Term Loan</th>
+                  <th>CD</th>
+                  <th>SC</th>
+                  <th>SUR 1</th>
+                  <th>SUR 2</th>
+                  <th>Total</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let record of displayedData; let i = index">
+                  <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                  <td>{{ record.deperment_name }}</td>
+                  <td>{{ record.long_term_loan_total }}</td>
+                  <td>{{ record.short_term_loan_total }}</td>
+                  <td>{{ record.cd_total }}</td>
+                  <td>{{ record.sd_total }}</td>
+                  <td>{{ record.s1_total }}</td>
+                  <td>{{ record.s2_total }}</td>
+                  <td>{{ record.total_repayment | number: '1.2-2' }}</td>
+              </tr>
+              <!-- Grand Total Row -->
+              <tr class="grand-total-row">
+                  <td colspan="2"><strong>Grand Total</strong></td>
+                  <td><strong>{{ getGrandTotal('long_term_loan_total') }}</strong></td>
+                  <td><strong>{{ getGrandTotal('short_term_loan_total') }}</strong></td>
+                  <td><strong>{{ getGrandTotal('cd_total') }}</strong></td>
+                  <td><strong>{{ getGrandTotal('sd_total') }}</strong></td>
+                  <td><strong>{{ getGrandTotal('s1_total') }}</strong></td>
+                  <td><strong>{{ getGrandTotal('s2_total') }}</strong></td>
+                  <td><strong>{{ getGrandTotal('total_repayment') | number: '1.2-2' }}</strong></td>
+              </tr>
+          </tbody>
+      </table>
+
+      <div class="pagination">
+          <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">Previous</button>
+          <span>Page {{ currentPage }} of {{ totalPages }}</span>
+          <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+      </div>
+
+      <div class="actions">
+          <button (click)="printTable()">Print</button>
+          <button (click)="saveAsPDF()">Save as PDF</button>
+      </div>
+  </div>
+</div>

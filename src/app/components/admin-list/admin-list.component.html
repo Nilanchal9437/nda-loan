@@ -1,0 +1,75 @@
+<div class="admin-list-container">
+  <div>
+    <h2>{{ selectedRoute === 'admin-list' ? 'Admin List' : selectedRoute === 'user-list' ? 'User List' : '' }}</h2>
+  </div>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let admin of adminList">
+          <td>{{ admin.id }}</td>
+          <td>{{ admin.name }}</td>
+          <td>{{ admin.email }}</td>
+          <td>{{ admin.role }}</td>
+          <td>
+            <select [value]="admin.status" (change)="onStatusChange(admin.id, $event)">
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="approve">Approve</option>
+              <option value="reject">Reject</option>
+              <option value="block">Block</option>
+            </select>
+          </td>
+          <td>
+            <button class="reset-btn" (click)="openResetPasswordModal(admin.id)">Reset Password</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+   <!-- Custom Modal -->
+  <div *ngIf="isModalOpen" class="custom-modal-overlay">
+    <div class="custom-modal">
+      <h3>Reset Password</h3>
+      <div>
+        <label for="newPassword">New Password:</label>
+        <div class="password-field">
+          <input
+            [type]="showNewPassword ? 'text' : 'password'"
+            id="newPassword"
+            [(ngModel)]="newPassword"
+          />
+          <span (click)="togglePasswordVisibility('new')">
+            {{ showNewPassword ? '🙈' : '👁️' }}
+          </span>
+        </div>
+      </div>
+      <div>
+        <label for="confirmPassword">Confirm Password:</label>
+        <div class="password-field">
+          <input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            id="confirmPassword"
+            [(ngModel)]="confirmPassword"
+          />
+          <span (click)="togglePasswordVisibility('confirm')">
+            {{ showConfirmPassword ? '🙈' : '👁️' }}
+          </span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button (click)="submitNewPassword()">Submit</button>
+        <button (click)="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+  </div>
+  
